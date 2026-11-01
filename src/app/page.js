@@ -1,5 +1,8 @@
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import SkillCard from "@/components/SkillCard";
+import ProyekCard from "@/components/ProyekCard";
+import { proyek } from "@/data/proyek";
 
 const skills = [
   { nama: "HTML", level: "Menengah" },
@@ -8,6 +11,8 @@ const skills = [
   { nama: "Desain poster dengan Canva", level: "Mahir" },
   { nama: "JavaScript", level: "Dasar" },
 ];
+
+const proyekTerbaru = proyek.slice(-3);
 
 export default function Home() {
   return (
@@ -93,6 +98,21 @@ export default function Home() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="mb-4 text-2xl font-bold text-utama">Proyek Terbaru</h2>
+        <div className="grid gap-6 md:grid-cols-3">
+          {proyekTerbaru.map((item) => (
+            <ProyekCard key={item.slug} proyek={item} />
+          ))}
+        </div>
+        <Link
+          href="/proyek"
+          className="mt-6 inline-block rounded-lg bg-utama px-5 py-2 font-semibold text-white"
+        >
+          Lihat semua proyek
+        </Link>
       </section>
     </main>
   );
