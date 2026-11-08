@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-utama: #1d3557;
@@ -11,6 +12,44 @@ body {
   background: var(--color-latar);
   color: #374151;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+html.dark .bg-white {
+  background-color: #1f2937 !important;
+}
+
+html.dark .bg-latar {
+  background-color: #334155 !important;
+}
+
+html.dark .border-gray-200 {
+  border-color: #374151 !important;
+}
+
+html.dark .text-utama {
+  color: #93c5fd !important;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #1f2937 !important;
+  border-color: #475569 !important;
+  color: #f8fafc !important;
 }
 
 .project-image {
@@ -182,4 +221,3 @@ body {
     font-size: 22px;
   }
 }
-

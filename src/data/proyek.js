@@ -16,7 +16,7 @@ export const proyek = [
   {
     slug: "tugas-2-html-css",
     judul: "Tugas 2 - HTML & CSS",
-    kategori: "HTML & CSS",
+    kategori: "CSS",
     minggu: "Minggu 02",
     gambar: "/tugas-2.png",
     deskripsi:
@@ -30,7 +30,7 @@ export const proyek = [
   {
     slug: "tugas-3-html-css-javascript",
     judul: "Tugas 3 - HTML, CSS & JavaScript",
-    kategori: "HTML, CSS & JavaScript",
+    kategori: "JavaScript",
     minggu: "Minggu 03",
     gambar: "/tugas-3.png",
     deskripsi:

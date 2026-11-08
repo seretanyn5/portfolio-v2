@@ -11,7 +11,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <body>
+      <body className="dark:bg-gray-950 dark:text-gray-100">
         <Navbar />
         {children}
         <Footer />
