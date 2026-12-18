@@ -2,12 +2,9 @@
 
 import { useState } from "react";
 import ProyekCard from "@/components/ProyekCard";
+import { Button } from "@/components/ui/button";
 
 const daftarKategori = ["Semua", "HTML", "CSS", "JavaScript", "Next.js"];
-const tombolBiasa =
-  "rounded-full border border-utama px-4 py-1 text-sm font-semibold text-utama";
-const tombolAktif =
-  "rounded-full border border-aksen bg-aksen px-4 py-1 text-sm font-semibold text-white";
 
 export default function FilterProyek({ proyek }) {
   const [kategori, setKategori] = useState("Semua");
@@ -15,9 +12,14 @@ export default function FilterProyek({ proyek }) {
   const kataKecil = kata.toLowerCase();
 
   const hasil = proyek.filter((p) => {
+    if (!p || typeof p !== "object") return false;
+
     const cocokKategori = kategori === "Semua" || p.kategori === kategori;
-    const cocokJudul = p.judul.toLowerCase().includes(kataKecil);
-    const cocokDeskripsi = p.deskripsi.toLowerCase().includes(kataKecil);
+    const judul = typeof p.judul === "string" ? p.judul.toLowerCase() : "";
+    const deskripsi =
+      typeof p.deskripsi === "string" ? p.deskripsi.toLowerCase() : "";
+    const cocokJudul = judul.includes(kataKecil);
+    const cocokDeskripsi = deskripsi.includes(kataKecil);
     const cocokKata = cocokJudul || cocokDeskripsi;
     return cocokKategori && cocokKata;
   });
@@ -26,14 +28,14 @@ export default function FilterProyek({ proyek }) {
     <div className="mt-8 w-full">
       <div className="flex flex-wrap gap-2">
         {daftarKategori.map((k) => (
-          <button
+          <Button
             key={k}
             type="button"
             onClick={() => setKategori(k)}
-            className={kategori === k ? tombolAktif : tombolBiasa}
+            variant={kategori === k ? "default" : "outline"}
           >
             {k}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -47,18 +49,19 @@ export default function FilterProyek({ proyek }) {
           value={kata}
           onChange={(e) => setKata(e.target.value)}
           placeholder="Contoh: kalkulator"
-          className="mt-1 w-full rounded-lg border border-gray-300 bg-white p-2 md:w-80"
+          className="mt-1 w-full rounded-lg border border-input bg-background p-2 md:w-80"
         />
         {kata !== "" && (
-          <button
+          <Button
             type="button"
             onClick={() => setKata("")}
-            className="mt-2 block text-sm font-semibold text-aksen hover:underline dark:text-red-300"
+            variant="link"
+            className="mt-2 block px-0 text-aksen"
           >
             Hapus pencarian
-          </button>
+          </Button>
         )}
-        <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
+        <p className="mt-4 text-sm text-muted-foreground">
           Menampilkan {hasil.length} dari {proyek.length} proyek
         </p>
       </div>
@@ -70,7 +73,7 @@ export default function FilterProyek({ proyek }) {
       </div>
 
       {hasil.length === 0 && (
-        <p className="mt-6 rounded-xl border border-dashed border-gray-300 p-6 text-center text-gray-600 dark:border-gray-600 dark:text-gray-300">
+        <p className="mt-6 rounded-xl border border-dashed border-input p-6 text-center text-muted-foreground">
           Belum ada proyek yang cocok.
         </p>
       )}

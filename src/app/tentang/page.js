@@ -1,14 +1,34 @@
+import Kartu from "@/components/Kartu";
+
+export const metadata = {
+  title: "Tentang",
+  description: "Cerita, hobi, dan cita-cita Farisah Aqilah Azka.",
+};
+
 export default function TentangPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
-      <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h1 className="mb-3 text-3xl font-bold text-utama">Tentang Saya</h1>
-        <p className="leading-7 text-gray-700">
+    <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-10">
+      <Kartu judul="Tentang Saya">
+        <p className="leading-7 text-muted-foreground">
           Saya Farisah Aqilah Azka, siswa kelas X SMK yang tertarik pada web
           development dan desain UI/UX. Saya senang belajar melalui proyek dan
           terus mengembangkan kemampuan di bidang teknologi dan kreativitas.
         </p>
-      </section>
+      </Kartu>
+      <div className="grid gap-6 md:grid-cols-2">
+        <Kartu judul="Hobi">
+          <ul className="list-inside list-disc space-y-2 text-muted-foreground">
+            <li>Menggambar</li>
+            <li>Mendengarkan musik</li>
+            <li>Membaca</li>
+          </ul>
+        </Kartu>
+        <Kartu judul="Cita-cita">
+          <p className="leading-7 text-muted-foreground">
+            Menjadi UI/UX Designer dan Web Developer.
+          </p>
+        </Kartu>
+      </div>
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import FormKontak from "@/components/FormKontak";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata = {
   title: "Kontak",
@@ -8,28 +9,46 @@ export const metadata = {
 export default function Kontak() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-utama dark:text-white md:text-4xl">
+      <h1 className="text-3xl font-bold text-primary md:text-4xl">
         Hubungi Saya
       </h1>
       <div className="mt-6 grid gap-6 md:grid-cols-[2fr_1fr]">
-        <section className="rounded-xl bg-white p-6 shadow-sm dark:bg-gray-800">
-          <FormKontak />
-        </section>
-        <aside className="rounded-xl bg-white p-6 shadow-sm dark:bg-gray-800">
-          <h2 className="text-xl font-bold">Temukan Saya di</h2>
-          <div className="mt-4">
-            <h3 className="font-semibold">GitHub</h3>
-            <a className="text-aksen underline" href="https://github.com/seretanyn5" target="_blank" rel="noreferrer">
-              seretanyn5
-            </a>
-          </div>
-          <div className="mt-4">
-            <h3 className="font-semibold">Instagram</h3>
-            <a className="text-aksen underline" href="https://instagram.com/touscane" target="_blank" rel="noreferrer">
-              touscane
-            </a>
-          </div>
-        </aside>
+        <Card>
+          <CardContent>
+            <FormKontak />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-2xl font-bold text-primary">
+              Temukan Saya di
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              <li>
+                <a
+                  href="https://github.com/seretanyn5"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-aksen hover:underline"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://instagram.com/touscane"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-aksen hover:underline"
+                >
+                  Instagram: touscane
+                </a>
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

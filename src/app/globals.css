@@ -1,55 +1,19 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-utama: #1d3557;
-  --color-aksen: #c1121f;
   --color-latar: #f1faee;
 }
 
 body {
   margin: 0;
-  background: var(--color-latar);
-  color: #374151;
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 html.dark {
   color-scheme: dark;
-}
-
-html.dark body {
-  background: #0f172a;
-  color: #e5e7eb;
-}
-
-html.dark .bg-white {
-  background-color: #1f2937 !important;
-}
-
-html.dark .bg-latar {
-  background-color: #334155 !important;
-}
-
-html.dark .border-gray-200 {
-  border-color: #374151 !important;
-}
-
-html.dark .text-utama {
-  color: #93c5fd !important;
-}
-
-html.dark .text-gray-600,
-html.dark .text-gray-700 {
-  color: #cbd5e1 !important;
-}
-
-html.dark input,
-html.dark select,
-html.dark textarea {
-  background-color: #1f2937 !important;
-  border-color: #475569 !important;
-  color: #f8fafc !important;
 }
 
 .project-image {
@@ -175,8 +139,8 @@ html.dark textarea {
   align-items: center;
   text-align: center;
   padding: 30px 20px;
-  background: #f5f7fa;
-  color: #263c57;
+  background: var(--background);
+  color: var(--primary);
 }
 
 .not-found h1 {
@@ -187,20 +151,20 @@ html.dark textarea {
 
 .not-found h2 {
   font-size: 28px;
-  color: #222;
+  color: var(--foreground);
   margin: 10px 0 20px;
 }
 
 .not-found p {
   max-width: 550px;
-  color: #777;
+  color: var(--muted-foreground);
   line-height: 2;
   margin-bottom: 30px;
 }
 
 .not-found a {
-  background: #263c57;
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
   padding: 15px 25px;
   border-radius: 10px;
   text-decoration: none;
@@ -209,7 +173,7 @@ html.dark textarea {
 }
 
 .not-found a:hover {
-  background: #182b42;
+  opacity: 0.9;
 }
 
 @media (max-width: 600px) {
@@ -219,5 +183,132 @@ html.dark textarea {
 
   .not-found h2 {
     font-size: 22px;
+  }
+}
+
+@theme inline {
+  --color-aksen: var(--aksen);
+  --font-heading: var(--font-sans);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f1faee;
+  --foreground: #374151;
+  --card: #ffffff;
+  --card-foreground: #374151;
+  --popover: #ffffff;
+  --popover-foreground: #374151;
+  --primary: #1d3557;
+  --primary-foreground: #ffffff;
+  --aksen: #c1121f;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #e5e7eb;
+  --card: #1f2937;
+  --card-foreground: #e5e7eb;
+  --popover: #1f2937;
+  --popover-foreground: #e5e7eb;
+  --primary: #bae6fd;
+  --primary-foreground: #1d3557;
+  --aksen: #fca5a5;
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }

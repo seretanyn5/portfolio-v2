@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const kelasInput =
-  "mt-1 w-full rounded-lg border border-gray-300 bg-white p-2 dark:border-gray-600 dark:bg-gray-800";
+  "mt-1 w-full rounded-lg border border-input bg-background p-2 text-foreground";
 
 export default function FormKontak() {
   const [nama, setNama] = useState("");
@@ -88,9 +89,9 @@ export default function FormKontak() {
         {error.pesan && <p className="mt-1 text-sm text-aksen">{error.pesan}</p>}
       </div>
 
-      <button type="submit" className="rounded-lg bg-utama px-4 py-2 font-semibold text-white">
+      <Button type="submit" size="lg">
         Kirim Pesan
-      </button>
+      </Button>
 
       {berhasil && (
         <p className="rounded-lg bg-green-100 p-3 text-green-800 dark:bg-green-900 dark:text-green-100">
